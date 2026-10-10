@@ -155,7 +155,7 @@ jobs:
           file: ${{ matrix.archive_name }}
           asset_name: age-plugin-yubikey-$tag-${{ matrix.asset_suffix }}
           tag: ${{ github.ref }}
-          prerelease: true
+          prerelease: false
         if: github.event.inputs.test != 'true'
 
   test:
@@ -413,7 +413,7 @@ jobs:
           file: target/${{ matrix.target }}/debian/*.deb
           tag: ${{ github.ref }}
           file_glob: true
-          prerelease: true
+          prerelease: false
         if: github.event.inputs.test != 'true'
 
   test-deb:
