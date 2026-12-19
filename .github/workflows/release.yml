@@ -3,7 +3,8 @@ name: Publish release binaries
 on:
   push:
     tags:
-      - 'v*'
+      # Fork releases only (e.g. v0.6.0-rs1). Upstream tags such as v0.6.0 are ignored.
+      - 'v*-rs[0-9]*'
   workflow_dispatch:
     inputs:
       test:
